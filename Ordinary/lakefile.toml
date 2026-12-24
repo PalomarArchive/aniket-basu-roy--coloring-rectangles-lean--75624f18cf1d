@@ -1,0 +1,6 @@
+name = "coloringRectangles"
+version = "2.0.0"
+defaultTargets = ["ColoringRectangles"]
+
+[[lean_lib]]
+name = "ColoringRectangles"

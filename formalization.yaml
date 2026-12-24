@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Coloring Rectangles"
+  description: >-
+    For a finite indexed family of n closed axis-parallel rectangles with clique
+    number at most w, we prove the existence of an exact rational fractional
+    coloring of cost at most (18 + 12√2)w using at most n(n+1) classes, and
+    a proper coloring with at most floor(59468570w/5963) colors. Both results
+    allow coincident and degenerate rectangles. The development also treats
+    a reduction to rational linear programming and rounding by weighted packing.
+  authors:
+    - "Aniket Basu Roy"
+  responsible_maintainers:
+    - "Aniket Basu Roy"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "cs.CG"]
+  msc2020: ["05C15", "05C62", "68W25"]
+
+sources:
+  - title: "Coloring Rectangles"
+    authors: ["Aniket Basu Roy"]
+    type: "paper"
+    id: "Aniket Basu Roy, Coloring Rectangles, manuscript of 24 December 2026"
+    location: "Theorems 1 and 2 on p. 1, Theorem 3 and Corollaries 4 and 5 on p. 2"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The source version is identified by its date and checksum. No public identifier is assumed. The manuscript
+      describes the earlier Lean 4.19.0 companion. The present port uses Lean
+      4.37.1. Source PDF SHA-256 is
+      9866095ac278d151659e5a6707b310590c92e416a57d6bd75affcb68c75ec093.
+  - title: "A linear bound for piercing axis-parallel rectangles"
+    authors: ["Shira Zerbib"]
+    type: "paper"
+    id: "https://hexagonmath.org/2612.01301v2"
+    relationship: "background"
+    location: "Lemmas 6 and 7"
+    note: "Labels and marks used in the subsequent rectangle coloring method."
+  - title: "A (2+ε)-approximation for weighted rectangle packing and a linear bound for coloring rectangles"
+    authors: ["Rishikesh Gajjala", "Arindam Khan", "Rajiv Raman", "Saurabh Ray"]
+    type: "paper"
+    id: "https://hexagonmath.org/2612.01383v2"
+    relationship: "adapts"
+    location: "Theorems 1 and 2 and Sections 4–6"
+    note: >-
+      The ordinary proof adapts the dyadic assignment and postponement method
+      from this earlier linear coloring bound. The manuscript
+      also invokes their weighted packing algorithm in its algorithmic rounding
+      results. The Lean reduction states the required packing guarantee explicitly.
+  - title: "First-Fit Uses Fewer Than (3+2√2)ω Colors on Nonempty Interval Graphs"
+    authors: ["Sajad Faghfoor Maghrebi"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2612.35875v1"
+    relationship: "adapts"
+    location: "Theorem 1.1 and Sections 4–5"
+    note: "The interval credit argument is adapted to finite ordered blocks for fractional schedule duration."
+
+related_formalizations:
+  - id: "Coloring-Rectangles-Lean-v4.zip (SHA-256 1ae84e9d8ca81e2f19e485db0dc4d1f8c594ebd9ae5e585b9efd9ae864782765)"
+    relationship: "adapts"
+    note: "Earlier Lean 4.19.0 companion by the same project. Ported and given explicit Comparator statements."
+  - id: "https://github.com/sfmqrb/lean-verifications-firstfit-intervals"
+    relationship: "other"
+    note: "Related work on interval First-Fit. This repository does not import that development."
+
+status:
+  scope: >-
+    Comparator checks two existence results over the reals, namely the exact
+    rational fractional coloring in Theorem 1 and the ordinary coloring in
+    Theorem 2. Both use any natural upper bound on clique size. The remaining
+    Lean results include the numerical existence bounds in Theorem 3 and
+    Corollaries 4 and 5. The separate algorithmic reductions specify hypotheses
+    on LP replies or weighted packing. General solvers, the ordinary coloring
+    implementation and polynomial running times are outside this verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ColoringRectanglesPaper.fractional"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ColoringRectanglesPaper.ordinary"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      framework: "Author-directed research and local verification"
+      tool_setup: >-
+        Aniket Basu Roy directed the questions, requested revisions of the
+        statements and formalization, and ran local builds and the sandboxed
+        Comparator check. He supplied the logs for diagnosis and review.
+    - method: "agent"
+      models: []
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Interactive and agent-assisted proof development, literature searches,
+        drafting, Lean source generation and repair, Python cross-checks,
+        toolchain migration, build and log analysis, and repository preparation.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Hosted AI and execution environments, with local checks on the author's machine"
+      prompting_notes: >-
+        The author requested proofs of the geometric promotion and charging
+        lemmas, the parameterized potential decrease and the fractional schedule
+        duration bound, followed by integration, testing and Comparator checks.
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was extensive and included mathematical arguments and Lean
+    proofs. Exact model versions and per-run costs were not recorded consistently.
+    AI-ASSISTANCE.md describes the division of work and limits of the checks.
+
+fidelity:
+  divergences: >-
+    The two challenge statements allow the empty family and any natural clique
+    bound w. The strict 9973w comparison applies only for positive w. Theorem 1
+    uses a finite tight-rate argument as in the appendix. The separate 8γw LP
+    reduction has a different guarantee. For Theorem 2 Lean uses exact existential
+    bisection in place of the algorithmic split with slack. Lean establishes the
+    numerical existence results for the rounding section and proves reductions
+    under explicit oracle hypotheses. Running times are outside the formalization.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The author supplied a successful local sandboxed Comparator log for the
+    two named targets, with Lean, con-ron and NanoDa accepting the solution.
+    Challenge.lean has two deliberate statement placeholders, excluded from
+    the proof counts. No independent mathematical review or registry acceptance
+    is claimed.
+
+alignment:
+  namespace: "ColoringRectanglesPaper"
+  statements:
+    - source: "Coloring Rectangles, Theorem 1, fractional existence bound"
+      lean: "ColoringRectanglesPaper.fractional"
+      module: "Solution"
+      status: "proved"
+      note: "Exact coverage, nonnegative rational weights, at most n(n+1) classes and cost at most 6(3+2√2)w."
+    - source: "Coloring Rectangles, Theorem 2, ordinary existence bound"
+      lean: "ColoringRectanglesPaper.ordinary"
+      module: "Solution"
+      status: "proved"
+      note: "The palette has floor(59468570w/5963) colors. Contacts count as intersections."
+    - source: "Coloring Rectangles, Theorem 3, numerical existence bound"
+      lean: "RectRound.theorem3_exists"
+      module: "RectRound.Fractional"
+      status: "proved"
+      note: "For nonempty families, 2 < ρ < 8(3+2√2) and ε > 0. Outside the Comparator list."
+    - source: "Coloring Rectangles, Corollary 4, numerical existence bound"
+      lean: "RectRound.corollary4_exists"
+      module: "RectRound.Fractional"
+      status: "proved"
+      note: "For nonempty families and ε > 0. Outside the Comparator list."
+    - source: "Coloring Rectangles, Corollary 5, numerical existence bound"
+      lean: "RectRound.corollary5_exists"
+      module: "RectRound.Results"
+      status: "proved"
+      note: "Strict bound of 55 times the fractional chromatic number plus 960 ln n. Outside the Comparator list."
+
+acknowledgements: >-
+  We thank the Lean and Mathlib communities and the developers of Comparator,
+  con-ron, NanoDa and PalomarTemplate. The README identifies the mathematical
+  sources, the template revision and the scope of the local checks.
